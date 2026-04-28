@@ -28,10 +28,6 @@
 
 namespace fs = std::filesystem;
 
-// ===============================
-// حل مسار الملفات
-// ===============================
-
 static fs::path getExeDir()
 {
 #ifdef _WIN32
@@ -72,10 +68,6 @@ static std::string resolvePath(const char* p)
 
     return std::string(p);
 }
-
-// ===============================
-// تحميل الصور باستخدام WIC كحل بديل
-// ===============================
 
 #ifdef _WIN32
 static bool loadImageWithWIC(
@@ -202,10 +194,6 @@ static bool loadImageWithWIC(
 }
 #endif
 
-// ===============================
-// إعدادات اللاعب والكاميرا
-// ===============================
-
 glm::vec3 playerPos = glm::vec3(1.0f, 0.5f, 1.0f);
 
 float yaw = -90.0f;
@@ -214,10 +202,6 @@ float pitch = 0.0f;
 float lastX = 960.0f;
 float lastY = 540.0f;
 bool firstMouse = true;
-
-// ===============================
-// التوكنات
-// ===============================
 
 glm::vec3 coins[] = {
     {1.0f, 0.0f, 4.0f},
@@ -228,19 +212,12 @@ glm::vec3 coins[] = {
 
 bool collected[4] = { false, false, false, false };
 
-// ===============================
-// حالة اللعبة
-// ===============================
 
 float gameTime = 60.0f;
 float lastFrame = 0.0f;
 
 bool won = false;
 bool lost = false;
-
-// ===============================
-// Shaders
-// ===============================
 
 const char* vertexShaderSource = R"glsl(
 #version 330 core
@@ -273,9 +250,6 @@ void main() {
 }
 )glsl";
 
-// ===============================
-// المتاهة
-// ===============================
 
 int maze[10][10] = {
     {1,1,1,1,1,1,1,1,1,1},
@@ -290,9 +264,6 @@ int maze[10][10] = {
     {1,1,1,1,1,1,1,1,1,1}
 };
 
-// ===============================
-// mouse callback
-// ===============================
 
 void mouse_callback(GLFWwindow*, double xpos, double ypos)
 {
@@ -324,9 +295,6 @@ void mouse_callback(GLFWwindow*, double xpos, double ypos)
         pitch = -89.0f;
 }
 
-// ===============================
-// فحص جمع التوكنات
-// ===============================
 
 void checkCollection(GLFWwindow* window)
 {
@@ -363,9 +331,6 @@ void checkCollection(GLFWwindow* window)
     }
 }
 
-// ===============================
-// حركة اللاعب مع Collision محسن
-// ===============================
 
 void processInput(GLFWwindow* window, float deltaTime)
 {
@@ -435,10 +400,6 @@ void processInput(GLFWwindow* window, float deltaTime)
         playerPos.z = nextPos.z;
     }
 }
-
-// ===============================
-// تحميل Texture
-// ===============================
 
 unsigned int loadTexture(const char* path)
 {
@@ -534,9 +495,6 @@ unsigned int loadTexture(const char* path)
     return id;
 }
 
-// ===============================
-// main
-// ===============================
 
 int main()
 {
@@ -597,9 +555,6 @@ int main()
     glViewport(0, 0, mode->width, mode->height);
     glEnable(GL_DEPTH_TEST);
 
-    // ===============================
-    // Shader compile
-    // ===============================
 
     unsigned int v = glCreateShader(GL_VERTEX_SHADER);
     glShaderSource(v, 1, &vertexShaderSource, 0);
@@ -620,9 +575,6 @@ int main()
     glUseProgram(shader);
     glUniform1i(glGetUniformLocation(shader, "wallTexture"), 0);
 
-    // ===============================
-    // Cube vertices
-    // ===============================
 
     float vertices[] = {
         -0.5f,-0.5f,-0.5f, 0.0f,0.0f,
@@ -703,15 +655,9 @@ int main()
     );
     glEnableVertexAttribArray(1);
 
-    // الأرض والسقف = wall.jpg
     unsigned int floorTex = loadTexture("assets/wall.jpg");
 
-    // الحيطان = floor.jpg
     unsigned int wallTex = loadTexture("assets/floor.jpg");
-
-    // ===============================
-    // Game Loop
-    // ===============================
 
     while (!glfwWindowShouldClose(window))
     {
@@ -804,10 +750,6 @@ int main()
         glActiveTexture(GL_TEXTURE0);
         glBindVertexArray(VAO);
 
-        // ===============================
-        // رسم الجدران
-        // ===============================
-
         glBindTexture(GL_TEXTURE_2D, wallTex);
 
         for (int i = 0; i < 10; i++)
@@ -832,10 +774,6 @@ int main()
             }
         }
 
-        // ===============================
-        // رسم الأرض
-        // ===============================
-
         glBindTexture(GL_TEXTURE_2D, floorTex);
 
         glm::mat4 floorModel = glm::mat4(1.0f);
@@ -851,9 +789,6 @@ int main()
 
         glDrawArrays(GL_TRIANGLES, 0, 36);
 
-        // ===============================
-        // رسم السقف
-        // ===============================
 
         glBindTexture(GL_TEXTURE_2D, floorTex);
 
@@ -870,9 +805,6 @@ int main()
 
         glDrawArrays(GL_TRIANGLES, 0, 36);
 
-        // ===============================
-        // رسم التوكنات
-        // ===============================
 
         for (int i = 0; i < 4; i++)
         {
